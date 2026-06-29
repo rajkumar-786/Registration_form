@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Spider-Man Contact Form</title>
+
+<style>
+/* ===== Base Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== Background ===== */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0b0b0b;
+    color: #fff;
+}
+
+/* ===== Card Container ===== */
+.container {
+    width: 360px;
+    background: #121212;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+    border: 1px solid rgba(255, 0, 0, 0.5);
+}
+
+/* ===== Header ===== */
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.title h1 {
+    font-size: 20px;
+    color: #ff2d2d;
+}
+
+.title p {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+/* ===== Inputs ===== */
+.form-group {
+    margin-bottom: 12px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #000;
+    color: #fff;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #ff2d2d;
+}
+
+/* ===== Button ===== */
+button {
+    width: 100%;
+    padding: 10px;
+    background: #ff2d2d;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #b30000;
+}
+
+/* ===== Success Box ===== */
+.success {
+    display: none;
+    text-align: center;
+}
+
+.success img {
+    width: 160px;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.quote {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #ff4d4d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- FORM -->
+    <form id="contactForm">
+        <div class="title">
+            <h1>Spider-Man Contact</h1>
+            <p>Send your message to the web</p>
+        </div>
+
+        <div class="form-group">
+            <input type="text" placeholder="Full Name" required>
+        </div>
+
+        <div class="form-group">
+            <input type="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="form-group">
+            <textarea rows="4" placeholder="Your Message" required></textarea>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- SUCCESS SCREEN -->
+    <div class="success" id="successBox">
+        <h3>Message Sent Successfully 🕷️</h3>
+
+        <!-- Working Spider-Man GIF -->
+        <img src="https://i.gifer.com/7VE.gif" alt="Spider-Man">
+
+        <div class="quote">
+            “With great power comes great responsibility.”
+        </div>
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("contactForm");
+const successBox = document.getElementById("successBox");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+    form.style.display = "none";
+    successBox.style.display = "block";
+});
+</script>
+
+</body>
+</html>
