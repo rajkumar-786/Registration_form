@@ -1,58 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration Form</title>
+    <title>Toggle Paragraph</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h2>Registration Form</h2>
+    <div class="card">
+        <h1>Click Button</h1>
 
-    <form onsubmit="showMessage(); return false;">
+        <button onclick="toggleText()">Show / Hide Text</button>
 
-        First Name:
-        <input type="text" name="firstname" required>
-        <br><br>
-
-        Middle Name:
-        <input type="text" name="middlename">
-        <br><br>
-
-        Last Name:
-        <input type="text" name="lastname" required>
-        <br><br>
-
-        Roll Number:
-        <input type="text" name="rollnumber" required>
-        <br><br>
-
-        Address:
-        <textarea name="address" rows="4" cols="30" required></textarea>
-        <br><br>
-
-        Password:
-        <input type="password" name="password" required>
-        <br><br>
-
-        Date of Birth:
-        <input type="date" name="dob" required>
-        <br><br>
-
-        Email:
-        <input type="email" name="email" required>
-        <br><br>
-
-        Mobile:
-        <input type="text" name="mobile" required>
-        <br><br>
-
-        <input type="submit" value="Submit">
-
-    </form>
+        <p id="para">Ek Baar Dhokha kha chuka hun dubara nahi khaunga tudum tudum dhichik dhichik.</p>
+    </div>
 
     <script>
-        function showMessage() {
-            alert("Thank You For Your Response!");
+        function toggleText() {
+            let p = document.getElementById("para");
+
+            if (p.classList.contains("show")) {
+                p.classList.remove("show");
+            } else {
+                p.classList.add("show");
+            }
         }
     </script>
 
